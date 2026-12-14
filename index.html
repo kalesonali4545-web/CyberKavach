@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberKavach - India's Scam & Fraud Shield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">🛡️ Cyber<span>Kavach</span></div>
+            <ul class="nav-links">
+                <li><a href="#checker" data-i18n="nav_checker">Scam Checker</a></li>
+                <li><a href="#alerts" data-i18n="nav_alerts">Trending Scams</a></li>
+                <li><a href="#report" data-i18n="nav_report">Report Fraud</a></li>
+                <li>
+                    <select id="langSelect" onchange="changeLanguage()" class="lang-dropdown">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </li>
+                <li><a href="#helpline" class="emergency-btn">Helpline: 1930</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero & Interactive Scam Checker -->
+    <section id="checker" class="hero">
+        <div class="glass-box">
+            <h1 data-i18n="hero_title">Check Before You <span>Click or Pay!</span></h1>
+            <p data-i18n="hero_sub">Paste any suspicious SMS, WhatsApp message, or link below to check its risk score instantly.</p>
+            
+            <div class="checker-box">
+                <textarea id="userInput" rows="4" placeholder="Example: Dear customer, your bank KYC is expired. Click http://bit.ly to update immediately..."></textarea>
+                <button onclick="checkScam()" class="btn" data-i18n="btn_analyze">Analyze Message / Link</button>
+            </div>
+
+            <!-- Result Display Area -->
+            <div id="resultBox" class="result-box hidden"></div>
+        </div>
+    </section>
+
+    <!-- Latest Scams in India -->
+    <section id="alerts" class="section">
+        <h2 data-i18n="alerts_title">🚨 Latest Scams in India (Stay Alert)</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <span class="tag high">High Risk</span>
+                <h3 data-i18n="scam1_title">"Digital Arrest" Scam</h3>
+                <p data-i18n="scam1_desc">Scammers pose as CBI or Police officers on video calls to intimidate victims. Remember: Police never arrest anyone over a video call.</p>
+            </div>
+            <div class="card">
+                <span class="tag high">High Risk</span>
+                <h3 data-i18n="scam2_title">Fake .APK File Frauds</h3>
+                <p data-i18n="scam2_desc">Malicious .apk files disguised as 'Wedding Cards' or 'RTO Challans' are sent on WhatsApp. Installing them can compromise your phone.</p>
+            </div>
+            <div class="card">
+                <span class="tag medium">Trending</span>
+                <h3 data-i18n="scam3_title">AI Voice Clone Scam</h3>
+                <p data-i18n="scam3_desc">Fraudsters clone a relative's voice using AI to ask for urgent money. Always call their original number to verify before sending money.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Scam Reporter -->
+    <section id="report" class="section">
+        <h2 data-i18n="report_title">📢 Report a Fraud Number or UPI ID</h2>
+        <div class="report-container">
+            <form id="reportForm" class="glass-box report-form" onsubmit="submitReport(event)">
+                <input type="text" id="scamTarget" placeholder="Enter Fraud Number, UPI ID, or Link" required>
+                <select id="scamCategory" required>
+                    <option value="">Select Scam Category...</option>
+                    <option value="UPI / Banking Fraud">UPI / Banking Fraud</option>
+                    <option value="Fake Job / Loan App">Fake Job / Loan App</option>
+                    <option value="Digital Arrest / Fake Police">Digital Arrest / Fake Police</option>
+                    <option value="Fake Link / APK">Fake Link / APK</option>
+                </select>
+                <button type="submit" class="btn danger" data-i18n="btn_submit">Submit to Alert List</button>
+            </form>
+
+            <div class="reported-list-box">
+                <h3 data-i18n="recent_reports">⚠️ Recently Reported by Community</h3>
+                <div id="reportedList" class="reported-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Helpline Section -->
+    <section id="helpline" class="section">
+        <div class="glass-box helpline-box">
+            <h2 data-i18n="help_title">Been Scammed? Take Immediate Action!</h2>
+            <p data-i18n="help_sub">Reporting within the first 1 hour (Golden Hour) gives you the highest chance of recovering your lost money.</p>
+            <div class="helpline-actions">
+                <a href="tel:1930" class="btn danger">📞 Call 1930 Immediately</a>
+                <a href="https://cybercrime.gov.in" target="_blank" class="btn secondary">🌐 Report on cybercrime.gov.in</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built for a Safer Digital India | CyberKavach Project 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
